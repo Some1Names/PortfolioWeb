@@ -127,6 +127,10 @@ export const projects: Project[] = [
 
 // the newest project (highest year; the last listed wins a tie, since the list runs oldest first), shown on the cover
 export const latestProject = projects.reduce((a, b) => (Number(b.year) >= Number(a.year) ? b : a));
+// the projects newest first (the list above runs oldest first), as the Work grid and /work show them
+export const newestFirst = [...projects].reverse();
+// how many of the newest the home page's Work grid shows; the rest are on /work
+export const HOME_PROJECT_COUNT = 4;
 // each project's anchor in the Work section
 export const projectAnchor = (p: Project) => `project-${p.id}`;
 
