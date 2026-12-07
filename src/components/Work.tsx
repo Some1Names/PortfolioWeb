@@ -3,10 +3,10 @@ import Folio from "./motifs/Folio";
 import ModuleLabel from "./motifs/ModuleLabel";
 import Crosshairs from "./hud/Crosshairs";
 import DotGrid from "./reactbits/DotGrid";
-import ProjectGrid from "./work/ProjectGrid";
+import ProjectRows from "./work/ProjectRows";
 import styles from "./Work.module.css";
 
-// The home page's Work section: the newest few projects as cards, and a link to /work for all of them
+// The home page's Work section: the newest few projects, and a link to /work for all of them
 export default function Work({ parties }: { parties: Record<string, Member[]> }) {
   return (
     <section id="work" className={styles.work}>
@@ -23,7 +23,7 @@ export default function Work({ parties }: { parties: Record<string, Member[]> })
         </div>
       </header>
 
-      <ProjectGrid items={newestFirst.slice(0, HOME_PROJECT_COUNT)} parties={parties} variant="home" />
+      <ProjectRows items={newestFirst.slice(0, HOME_PROJECT_COUNT)} parties={parties} />
 
       <div className={styles.more}>
         <a href="/work" className="btn">

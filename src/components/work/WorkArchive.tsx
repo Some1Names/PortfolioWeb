@@ -2,10 +2,10 @@ import { newestFirst, type Member } from "@/data/projects";
 import ModuleLabel from "../motifs/ModuleLabel";
 import Crosshairs from "../hud/Crosshairs";
 import DotGrid from "../reactbits/DotGrid";
-import ProjectGrid from "./ProjectGrid";
+import ProjectRows from "./ProjectRows";
 import styles from "./WorkArchive.module.css";
 
-// The /work page: every project in the same cards as the home page's Work section
+// The /work page: every project, laid out like the home page's Work section
 export default function WorkArchive({ parties }: { parties: Record<string, Member[]> }) {
   const n = newestFirst.length;
   return (
@@ -21,7 +21,7 @@ export default function WorkArchive({ parties }: { parties: Record<string, Membe
           {n} {n === 1 ? "project" : "projects"}, newest first
         </p>
       </header>
-      <ProjectGrid items={newestFirst} parties={parties} variant="archive" />
+      <ProjectRows items={newestFirst} parties={parties} />
     </section>
   );
 }

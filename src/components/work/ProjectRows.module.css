@@ -1,15 +1,38 @@
-/* A project card: picture on top (16:9), the write-up under it, the team and links pinned to the bottom */
-.card {
+/* The projects as spreads (picture | seam | write-up), smaller than the first version so the
+   home page can show a few without getting long */
+/* hook for the GSAP entrance: elements that slide up when a row scrolls in.
+   Needs a declaration, or the empty rule is dropped and styles.reveal is undefined. */
+.reveal {
+  --reveal: 1;
+}
+
+.list {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7fr 2px 5fr;
+  min-height: 380px;
   background: var(--card);
 }
 
 .media {
   position: relative;
-  aspect-ratio: 16 / 9;
   overflow: hidden;
+  min-height: 260px;
+}
+.media .slot {
+  position: absolute;
+  inset: 0;
+  border: 0;
+}
+.seam {
+  transform-origin: top left;
 }
 .mediaInner {
   position: absolute;
@@ -19,13 +42,10 @@
   justify-content: center;
   background: linear-gradient(150deg, #1a1824 0%, #231f33 55%, #2e2944 100%);
 }
-.slot {
-  position: absolute;
-  inset: 0;
-  border: 0;
+.row:nth-child(even) .mediaInner {
+  background: #15141a;
 }
 
-/* placeholder decoration (only drawn while a project has no screenshot) */
 .grid {
   position: absolute;
   inset: 0;
@@ -110,11 +130,10 @@
 }
 
 .body {
-  flex: 1;
   padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 .meta {
   display: flex;
@@ -122,7 +141,7 @@
   align-items: baseline;
 }
 .num {
-  font-size: 48px;
+  font-size: 44px;
 }
 .status,
 .statusDashed {
@@ -141,14 +160,14 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 40px;
+  font-size: 38px;
   line-height: 1;
 }
-/* three lines at most, so neighbouring cards keep their buttons level */
+/* three lines at most, so a long write-up doesn't make its row taller */
 .desc {
   margin: 0;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--soft);
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -173,63 +192,54 @@
 }
 .stack span:last-child {
   color: var(--web);
-  text-align: right;
-}
-
-/* the team and the links, at the bottom of the card */
-.foot {
-  margin-top: auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
 }
 .party {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .partyLabel {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
-.avatars {
+.member {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 12px;
 }
-.avatar {
-  position: relative;
-  display: block;
-  width: 28px;
-  height: 28px;
+/* GitHub-linked row: the whole row is the link */
+.memberLink {
+  margin: -4px -8px;
+  padding: 4px 8px;
   color: inherit;
   text-decoration: none;
-  outline-offset: 2px;
+  transition: background 0.2s;
+}
+.memberLink:hover {
+  background: rgba(92, 138, 255, 0.08);
+  color: inherit;
+}
+.memberLink:hover .memberName {
+  color: var(--web);
 }
 .avatarImg {
-  display: block;
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
   object-fit: cover;
   filter: grayscale(0.3);
-  transition: filter 0.2s;
 }
-.avatar:hover .avatarImg,
-.avatar:focus-visible .avatarImg {
-  filter: none;
-}
-.avatarMe .avatarImg,
-.avatarMe .initials {
+.avatarImgMe {
   outline: 1px solid var(--collide);
   outline-offset: 2px;
 }
-.initials {
+.avatar {
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -237,62 +247,66 @@
   font-family: var(--mono);
   font-size: 10px;
 }
-.avatarMe .initials {
+.avatarMe {
   background: var(--accent);
 }
-.initialsOpen {
+.avatarOpen {
   background: transparent;
   border: 1px dashed var(--line-3);
   color: var(--muted);
+  font-size: 14px;
 }
-/* name and role, above the avatar on hover or keyboard focus */
-.tip {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
-  z-index: 2;
+.memberName {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 8px;
-  /* wraps rather than widening the page on narrow phones (a hidden tip still counts for overflow) */
-  width: max-content;
-  max-width: 220px;
-  background: var(--bg-solid);
-  border: 1px solid var(--line-2);
-  font-size: 13px;
-  color: var(--text-strong);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
-  transition: opacity 0.15s, transform 0.15s;
+  gap: 1px;
+  font-size: 14px;
+  transition: color 0.2s;
 }
-.tip small {
+.memberName small {
   font-family: var(--mono);
   font-size: 10px;
   color: var(--muted);
-  text-transform: uppercase;
   letter-spacing: 1px;
 }
-.avatar:hover .tip,
-.avatar:focus-visible .tip {
-  opacity: 1;
-  transform: none;
+.partyLabel em {
+  font-style: normal;
+  color: var(--web);
+}
+.muted {
+  color: var(--muted);
+}
+.role {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  text-align: right;
+}
+.rolePart {
+  white-space: nowrap;
 }
 .actions {
+  margin-top: auto;
   display: flex;
-  flex: 1;
-  justify-content: flex-end;
-  min-width: 200px;
 }
 .actions a {
   flex: 1;
 }
 
 @media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
   .body {
     padding: 20px;
-    gap: 14px;
+    gap: 12px;
   }
   .title {
     font-size: 32px;
