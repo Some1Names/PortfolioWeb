@@ -22,13 +22,15 @@ export default function ProjectGrid({
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      // one trigger per card, so cards further down (row 2, the phone column) wipe in when they
+      // reach the screen; cards side by side in a row are offset by their column
       const cards = gsap.utils.toArray<HTMLElement>('[data-part="card"]');
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: "top 80%" },
-        defaults: { ease: "power3.out" },
-      });
-      cards.forEach((card, i) => {
-        const at = i * 0.08;
+      cards.forEach((card) => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: card, start: "top 85%" },
+          defaults: { ease: "power3.out" },
+        });
+        const at = (card.offsetLeft / Math.max(1, card.parentElement!.clientWidth)) * 0.3;
         tl.fromTo(
           card.querySelector('[data-part="media"]'),
           { clipPath: "inset(0 100% 0 0)" },

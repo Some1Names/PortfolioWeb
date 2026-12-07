@@ -41,7 +41,8 @@
   display: flex;
   justify-content: flex-end;
 }
-.more .btn {
+/* .btn is the global button class, so it is reached through :global */
+.more :global(.btn) {
   padding: 0 28px;
 }
 
@@ -63,7 +64,7 @@
     align-items: flex-start;
     margin-bottom: 0;
   }
-  .more .btn {
+  .more :global(.btn) {
     flex: 1;
   }
 }

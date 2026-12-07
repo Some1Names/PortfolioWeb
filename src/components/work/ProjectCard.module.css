@@ -255,7 +255,9 @@
   flex-direction: column;
   gap: 2px;
   padding: 6px 8px;
-  white-space: nowrap;
+  /* wraps rather than widening the page on narrow phones (a hidden tip still counts for overflow) */
+  width: max-content;
+  max-width: 220px;
   background: var(--bg-solid);
   border: 1px solid var(--line-2);
   font-size: 13px;
@@ -285,7 +287,6 @@
 }
 .actions a {
   flex: 1;
-  max-width: 160px;
 }
 
 @media (max-width: 900px) {
