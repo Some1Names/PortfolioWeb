@@ -15,7 +15,7 @@ export type Branch = {
   side: Side; // art (pink), web (blue) or collide (violet): colours the branch
   skills: Skill[]; // left to right = learning order; past 4, the desktop tree scrolls sideways
   // libraries shipped with on this branch (from the package.json files of YafuuGallery,
-  // PirahusNext and this site)
+  // PirahusNext, AntiLonely, ACS Crawlers and this site)
   items: Item[];
   nextQuest: string; // suggestion shown on the locked node
 };
@@ -30,33 +30,34 @@ export const branches: Branch[] = [
     skills: [
       {
         name: "HTML & CSS",
-        usedIn: "Pirahus · YafuuGallery",
-        why: "The base of every page: semantic markup and layouts. Tailwind on both projects, hand-written CSS Modules on this site.",
+        usedIn: "Pirahus · Yafuu · AntiLonely · ACS",
+        why: "The base of every page: semantic markup and layouts. Tailwind on the web apps, hand-written CSS on ACS Crawlers and CSS Modules on this site.",
       },
       {
         name: "TypeScript",
-        usedIn: "Pirahus · YafuuGallery",
+        usedIn: "Pirahus · Yafuu · AntiLonely · ACS",
         why: "Strict mode everywhere. Typed domain models plus Zod schemas catch bad data at the API instead of in the UI.",
       },
       {
         name: "React",
-        usedIn: "Pirahus · YafuuGallery",
-        why: "Component-first UI. Each PirahusNext minigame keeps its logic in its own hook or reducer; the manga reader is one client component.",
+        usedIn: "Pirahus · Yafuu · AntiLonely · ACS",
+        why: "Component-first UI. Each PirahusNext minigame keeps its logic in its own hook or reducer; the manga reader is one client component; ACS Crawlers plays the game's events back as animation, one step at a time.",
       },
       {
         name: "Next.js",
-        usedIn: "Pirahus · YafuuGallery",
-        why: "App Router on both projects and this site. Pages and API routes live in one codebase, so a feature ships as one change.",
+        usedIn: "Pirahus · Yafuu · AntiLonely",
+        why: "App Router on PirahusNext, YafuuGallery, AntiLonely and this site. Pages and API routes live in one codebase, so a feature ships as one change.",
       },
     ],
     items: [
-      { name: "Tailwind CSS", usedIn: "Pirahus · YafuuGallery" },
-      { name: "Motion", usedIn: "Pirahus" },
+      { name: "Tailwind CSS", usedIn: "Pirahus · Yafuu · AntiLonely" },
+      { name: "Motion", usedIn: "Pirahus · ACS Crawlers" },
       { name: "React Hook Form", usedIn: "Pirahus · YafuuGallery" },
       { name: "Zod", usedIn: "Pirahus · YafuuGallery" },
       { name: "Lucide", usedIn: "Pirahus · YafuuGallery" },
       { name: "Vitest", usedIn: "YafuuGallery" },
       { name: "next-intl", usedIn: "YafuuGallery" },
+      { name: "Vite", usedIn: "ACS Crawlers" },
     ],
     nextQuest: "Suggest: testing",
   },
@@ -87,7 +88,7 @@ export const branches: Branch[] = [
     ],
     // (React Three Fiber isn't listed: it's the "Three.js / R3F" skill above)
     items: [
-      { name: "React Bits", usedIn: "Pirahus · this site" },
+      { name: "React Bits", usedIn: "Pirahus · ACS Crawlers · this site" },
       { name: "Lenis", usedIn: "YafuuGallery · this site" },
       { name: "OGL", usedIn: "Pirahus · this site" },
     ],
@@ -99,12 +100,12 @@ export const branches: Branch[] = [
     skills: [
       {
         name: "PostgreSQL",
-        usedIn: "Pirahus · YafuuGallery",
-        why: "Relational data on both: mentors, mentees and hints on PirahusNext; manga, arcs, chapters and translations on YafuuGallery.",
+        usedIn: "Pirahus · Yafuu · AntiLonely",
+        why: "Relational data: mentors, mentees and hints on PirahusNext; manga, arcs, chapters and translations on YafuuGallery; rooms, posts, reactions and reports on AntiLonely.",
       },
       {
         name: "Prisma",
-        usedIn: "Pirahus · YafuuGallery",
+        usedIn: "Pirahus · Yafuu · AntiLonely",
         why: "Type-safe queries and versioned migrations: users, manga, chapters, comments, bookmarks and reading progress.",
       },
       {
@@ -114,12 +115,13 @@ export const branches: Branch[] = [
       },
       {
         name: "Vercel",
-        usedIn: "Pirahus · YafuuGallery",
-        why: "Hosting for both projects: PirahusNext and YafuuGallery are live on Vercel.",
+        usedIn: "Pirahus · Yafuu · AntiLonely",
+        why: "Hosting for the web apps: PirahusNext, YafuuGallery and AntiLonely are live on Vercel.",
       },
     ],
     items: [
-      { name: "Better Auth", usedIn: "YafuuGallery" },
+      { name: "Better Auth", usedIn: "Yafuu · AntiLonely" },
+      { name: "Supabase Realtime", usedIn: "AntiLonely" },
       { name: "AWS S3", usedIn: "YafuuGallery" },
       { name: "Resend", usedIn: "YafuuGallery" },
       { name: "Axios", usedIn: "Pirahus · YafuuGallery" },

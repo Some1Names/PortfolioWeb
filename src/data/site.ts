@@ -59,6 +59,7 @@ export const site = {
     { label: "Motion", side: "web" },
     { label: "Photoshop", side: "art" },
     { label: "Prisma", side: "web" },
+    { label: "Supabase", side: "web" },
     { label: "PostgreSQL", side: "web" },
     { label: "Zod", side: "web" },
     { label: "Illustrator", side: "art" },
@@ -71,6 +72,7 @@ export const site = {
     { label: "AWS S3", side: "web" },
     { label: "Resend", side: "web" },
     { label: "Vitest", side: "web" },
+    { label: "Vite", side: "web" },
   ] satisfies { label: string; side: Exclude<Side, "collide"> }[],
 };
 
@@ -91,11 +93,12 @@ export const about = {
     ratio: 770 / 810, // the picture's width ÷ height (its frame hugs it)
   },
   body: [
-    `I'm ${site.realName}, ${site.name} to most people: an Applied Computer Science (ACS) student at KMUTT in Thailand. Games tucked inside an event site, a manga reader I'd actually want to use, interfaces with a strong visual identity: that's the kind of work I chase.`,
+    `I'm ${site.realName}, ${site.name} to most people: an Applied Computer Science (ACS) student at KMUTT in Thailand. Games tucked inside an event site, a manga reader I'd actually want to use, an anonymous place to talk, a card game where the final boss is the final exam: interfaces with a strong visual identity are the kind of work I chase. These days I also build for clients as a freelance developer at Intech Software House.`,
     "Coursework keeps me grounded in the fundamentals (algorithms, computer architecture, programming language theory), and drawing keeps me honest about design.",
   ],
   facts: [
     { label: "Studying", value: "Applied Computer Science (ACS), KMUTT" },
+    { label: "Working", value: "Freelance developer, Intech Software House" },
     { label: "Building", value: "Web apps in Next.js + TypeScript" },
     { label: "Into", value: "Game dev, UI/UX, creative coding, pixel art" },
     // a fact with an href links out (a new tab)
