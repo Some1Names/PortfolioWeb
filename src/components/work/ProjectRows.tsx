@@ -56,8 +56,8 @@ function PartyMember({ m }: { m: Member }) {
         <Image
           src={m.avatar}
           alt=""
-          width={28}
-          height={28}
+          width={36}
+          height={36}
           className={`${styles.avatarImg} ${m.me ? styles.avatarImgMe : ""}`}
         />
       ) : (
@@ -90,7 +90,7 @@ function PartyMember({ m }: { m: Member }) {
 }
 
 // The projects as spreads: the picture (art page) and how it was built (web page), joined by a
-// seam. Used by the home page's Work section (the newest few) and by /work (all of them).
+// seam. The home page's Work section shows the newest few this way; /work uses cards instead.
 export default function ProjectRows({ items, parties }: { items: Project[]; parties: Record<string, Member[]> }) {
   const root = useRef<HTMLDivElement>(null);
 

@@ -1,5 +1,4 @@
-/* The projects as spreads (picture | seam | write-up), smaller than the first version so the
-   home page can show a few without getting long */
+/* The projects as spreads: picture | seam | write-up (the home page's Work section) */
 /* hook for the GSAP entrance: elements that slide up when a row scrolls in.
    Needs a declaration, or the empty rule is dropped and styles.reveal is undefined. */
 .reveal {
@@ -17,14 +16,14 @@
 .row {
   display: grid;
   grid-template-columns: 7fr 2px 5fr;
-  min-height: 380px;
+  min-height: 560px;
   background: var(--card);
 }
 
 .media {
   position: relative;
   overflow: hidden;
-  min-height: 260px;
+  min-height: 360px;
 }
 .media .slot {
   position: absolute;
@@ -42,8 +41,11 @@
   justify-content: center;
   background: linear-gradient(150deg, #1a1824 0%, #231f33 55%, #2e2944 100%);
 }
-.row:nth-child(even) .mediaInner {
+.row:nth-child(2) .mediaInner {
   background: #15141a;
+}
+.row:nth-child(3) .mediaInner {
+  background: #131217;
 }
 
 .grid {
@@ -130,10 +132,10 @@
 }
 
 .body {
-  padding: 28px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
 }
 .meta {
   display: flex;
@@ -141,7 +143,7 @@
   align-items: baseline;
 }
 .num {
-  font-size: 44px;
+  font-size: 64px;
 }
 .status,
 .statusDashed {
@@ -160,26 +162,20 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 38px;
+  font-size: 52px;
   line-height: 1;
 }
-/* three lines at most, so a long write-up doesn't make its row taller */
 .desc {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--soft);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
 }
 .stack {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
@@ -196,7 +192,7 @@
 .party {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .partyLabel {
   font-family: var(--mono);
@@ -226,8 +222,8 @@
   color: var(--web);
 }
 .avatarImg {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   object-fit: cover;
   filter: grayscale(0.3);
@@ -237,15 +233,15 @@
   outline-offset: 2px;
 }
 .avatar {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #2e2b38;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 .avatarMe {
   background: var(--accent);
@@ -260,8 +256,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  font-size: 14px;
+  gap: 2px;
+  font-size: 15px;
   transition: color 0.2s;
 }
 .memberName small {
@@ -301,17 +297,16 @@
     min-height: 0;
   }
   .media {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+    min-height: 240px;
   }
   .body {
     padding: 20px;
-    gap: 12px;
+    gap: 14px;
   }
   .title {
-    font-size: 32px;
+    font-size: 36px;
   }
   .num {
-    font-size: 40px;
+    font-size: 44px;
   }
 }
