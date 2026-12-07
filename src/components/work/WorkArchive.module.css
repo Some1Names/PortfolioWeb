@@ -1,0 +1,46 @@
+/* the /work page: the home Work section's look, with room above for the nav */
+.archive {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 140px var(--gutter) 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  background: var(--bg-solid);
+}
+.dots {
+  z-index: -1;
+}
+/* the page's one h1, sized like the sections' h2 */
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(88px, 13vw, 200px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+.aside {
+  margin: 0 0 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 900px) {
+  .archive {
+    padding: 96px var(--gutter) 56px;
+    gap: 28px;
+  }
+  /* doubled class beats the global .section-head row layout */
+  .head.head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .aside {
+    margin-bottom: 0;
+  }
+}

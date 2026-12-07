@@ -1,9 +1,13 @@
-/* hairline gaps: the cards sit on the line colour, like the old list of rows */
+/* hairlines between the cards: each card draws its right and bottom edge, the grid the top and
+   left, so a short last row leaves its empty cells open (not filled with the line colour) */
 .grid {
   display: grid;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.grid > * {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .home {
   grid-template-columns: repeat(2, minmax(0, 1fr));

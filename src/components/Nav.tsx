@@ -14,10 +14,10 @@ const items = [
 
 // The nav is a thin strip along the top (after darkroom.engineering): a hairline across the
 // page with small tabs sitting on it. It is thin enough to stay on screen the whole time.
-// On the home page the section links scroll in place. On other pages (the /inspiration
+// On the home page the section links scroll in place. On other pages (/work and the /inspiration
 // supplement) they go back to the home page's sections. Page links are plain <a> on purpose:
 // a full load lets Lenis and the hero pin set up fresh, so /#work lands in the right place.
-export default function Nav({ page = "home" }: { page?: "home" | "inspiration" }) {
+export default function Nav({ page = "home" }: { page?: "home" | "inspiration" | "work" }) {
   const home = page === "home";
   const sectionHref = (href: string) => (home ? href : `/${href}`);
   const bar = useRef<HTMLDivElement>(null);
@@ -54,6 +54,8 @@ export default function Nav({ page = "home" }: { page?: "home" | "inspiration" }
   });
 
   const onInspiration = page === "inspiration" ? "page" : undefined;
+  // the tab for the section you're in; on /work the Work tab marks the page you're on
+  const current = (href: string) => (active === href ? "true" : page === "work" && href === "#work" ? "page" : undefined);
 
   return (
     <nav className={styles.nav} aria-label="Main">
@@ -78,7 +80,7 @@ export default function Nav({ page = "home" }: { page?: "home" | "inspiration" }
             key={it.href}
             href={sectionHref(it.href)}
             className={styles.tab}
-            aria-current={active === it.href ? "true" : undefined}
+            aria-current={current(it.href)}
           >
             {it.label}
           </a>
@@ -117,7 +119,7 @@ export default function Nav({ page = "home" }: { page?: "home" | "inspiration" }
               key={it.href}
               href={sectionHref(it.href)}
               onClick={() => setOpen(false)}
-              aria-current={active === it.href ? "true" : undefined}
+              aria-current={current(it.href)}
             >
               {it.label}
             </a>
