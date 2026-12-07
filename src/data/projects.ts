@@ -84,10 +84,49 @@ export const projects: Project[] = [
       { label: "Code ↗", href: "https://github.com/Some1Names/YafuuGallery" },
     ],
   },
+  {
+    id: "03",
+    title: "AntiLonely",
+    year: "2026",
+    status: "Live",
+    description:
+      "An anonymous community of topic rooms, made to look like a student's notebook: post, react and reply without anyone knowing it's you, with private rooms, notifications and an admin dashboard for reports and bans.",
+    stack: "Next.js · Prisma · Supabase · Better Auth",
+    figure: "FIG. 3.1 — HOME / ROOM BOARD",
+    image: "/projects/antilonely.webp",
+    imageAlt: "AntiLonely home page: notebook-paper rooms taped to the board and the cat mascot waving",
+    placeholder: "[ SCREENSHOT: ROOMS ]",
+    art: "docs",
+    repo: "Some1Names/AntiLonely",
+    roles: { [ME]: "Design · Full-stack" },
+    party: [me("Design · Full-stack")],
+    links: [
+      { label: "Live ↗", href: "https://antilonely.vercel.app/", solid: true },
+      { label: "Code ↗", href: "https://github.com/Some1Names/AntiLonely" },
+    ],
+  },
+  {
+    id: "04",
+    title: "ACS Crawlers",
+    year: "2026",
+    status: "Shipped",
+    description:
+      "A deck-building dungeon crawler set in a university building at 3 a.m.: climb five floors in first person, fight syntax bugs and deadline demons with combo-chained cards, and beat the final exam at the top. An object-oriented programming course project.",
+    stack: "React · TS · Vite · Canvas",
+    figure: "FIG. 4.1 — COMBAT / CARD HAND",
+    image: "/projects/acscrawlers.webp",
+    imageAlt: "ACS Crawlers combat: a syntax bug and a ghost teammate in a school corridor, three cards in hand",
+    placeholder: "[ SCREENSHOT: COMBAT ]",
+    art: "grid",
+    repo: "Some1Names/acscrawler",
+    roles: { [ME]: "Game design · Full-stack" },
+    party: [me("Game design · Full-stack")],
+    links: [{ label: "Code ↗", href: "https://github.com/Some1Names/acscrawler", solid: true }],
+  },
 ];
 
-// the newest project (highest year; the first listed wins a tie), shown on the cover
-export const latestProject = projects.reduce((a, b) => (Number(b.year) > Number(a.year) ? b : a));
+// the newest project (highest year; the last listed wins a tie, since the list runs oldest first), shown on the cover
+export const latestProject = projects.reduce((a, b) => (Number(b.year) >= Number(a.year) ? b : a));
 // each project's anchor in the Work section
 export const projectAnchor = (p: Project) => `project-${p.id}`;
 
